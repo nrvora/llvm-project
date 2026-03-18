@@ -1553,6 +1553,11 @@ ExprResult Sema::BuildTypeTrait(TypeTrait Kind, SourceLocation KWLoc,
   case TypeTraitReturnType::SizeT: {
     APValue Result =
         EvaluateSizeTTypeTrait(*this, Kind, KWLoc, Args, RParenLoc, Dependent);
+    // The trait could not be evaluated and an error has already been emitted.
+    // Do not build an expression without a value: callers such as the C++03
+    // ICE checker assume a non-dependent type trait always has one.
+    if (!Dependent && Result.isAbsent())
+      return ExprError();
     return TypeTraitExpr::Create(Context, Context.getSizeType(), KWLoc, Kind,
                                  Args, RParenLoc, Result);
   }

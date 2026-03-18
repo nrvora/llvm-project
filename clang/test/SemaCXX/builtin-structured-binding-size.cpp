@@ -42,7 +42,6 @@ static_assert(__builtin_structured_binding_size(S5) == 2);
 static_assert(__builtin_structured_binding_size(S6) == 2);
 // expected-error@-1 {{cannot decompose class type 'S6' because it has an anonymous union member}} \
 // expected-error@-1 {{type 'S6' cannot be decomposed}} \
-// expected-error@-1 {{static assertion expression is not an integral constant expression}} \
 // expected-note@#note-anon-union {{declared here}}
 static_assert(__builtin_structured_binding_size(S7) == 1);
 
@@ -50,15 +49,12 @@ static_assert(__builtin_structured_binding_size(S7) == 1);
 static_assert(__builtin_structured_binding_size(SD) == 1);
 static_assert(__builtin_structured_binding_size(SE1) == 1);
 // expected-error@-1 {{cannot decompose class type 'SE1': both it and its base class 'S1' have non-static data members}} \
-// expected-error@-1 {{type 'SE1' cannot be decomposed}} \
-// expected-error@-1 {{static assertion expression is not an integral constant expression}}
+// expected-error@-1 {{type 'SE1' cannot be decomposed}}
 
 static_assert(__builtin_structured_binding_size(U1) == 0);
-// expected-error@-1 {{type 'U1' cannot be decomposed}} \
-// expected-error@-1 {{static assertion expression is not an integral constant expression}}
+// expected-error@-1 {{type 'U1' cannot be decomposed}}
 static_assert(__builtin_structured_binding_size(U2) == 0);
-// expected-error@-1 {{type 'U2' cannot be decomposed}} \
-// expected-error@-1 {{static assertion expression is not an integral constant expression}}
+// expected-error@-1 {{type 'U2' cannot be decomposed}}
 
 
 
@@ -77,18 +73,15 @@ int VLASize; // expected-note {{declared here}}
 static_assert(__builtin_structured_binding_size(int[VLASize]) == 42);
 // expected-error@-1 {{type 'int[VLASize]' cannot be decomposed}} \
 // expected-warning@-1 {{variable length arrays in C++ are a Clang extension}} \
-// expected-note@-1 {{read of non-const variable 'VLASize' is not allowed in a constant expression}} \
-// expected-error@-1 {{static assertion expression is not an integral constant expression}}
+// expected-note@-1 {{read of non-const variable 'VLASize' is not allowed in a constant expression}}
 
 
 struct Incomplete; // expected-note {{forward declaration of 'Incomplete'}}
 static_assert(__builtin_structured_binding_size(Incomplete) == 1);
 // expected-error@-1 {{incomplete type 'Incomplete' where a complete type is required}} \
-// expected-error@-1 {{type 'Incomplete' cannot be decomposed}} \
-// expected-error@-1 {{static assertion expression is not an integral constant expression}}
+// expected-error@-1 {{type 'Incomplete' cannot be decomposed}}
 static_assert(__builtin_structured_binding_size(Incomplete[]) == 1);
-// expected-error@-1 {{type 'Incomplete[]' cannot be decomposed}} \
-// expected-error@-1 {{static assertion expression is not an integral constant expression}}
+// expected-error@-1 {{type 'Incomplete[]' cannot be decomposed}}
 static_assert(__builtin_structured_binding_size(Incomplete[0]) == 0);
 static_assert(__builtin_structured_binding_size(Incomplete[1]) == 1);
 static_assert(__builtin_structured_binding_size(Incomplete[42]) == 42);
@@ -116,9 +109,7 @@ struct T {
 
 T<int> t1;
 // expected-error@#tpl-1 {{type 'int' cannot be decomposed}} \
-// expected-error@#tpl-1 {{non-type template argument is not a constant expression}} \
 // expected-note@-1 {{in instantiation of default argument for 'T<int>' required here}} \
-// expected-note@-1 {{while checking a default template argument used here}} \
 
 static_assert(T<S3>::value == 3);
 
@@ -184,8 +175,7 @@ static_assert(__builtin_structured_binding_size(T1) == 1);
 static_assert(__builtin_structured_binding_size(T42) == 42);
 static_assert(__builtin_structured_binding_size(TSizeError) == 42);
 // expected-error@-1 {{cannot decompose this type; 'std::tuple_size<TSizeError>::value' is not a valid integral constant expression}} \
-// expected-error@-1 {{type 'TSizeError' cannot be decomposed}} \
-// expected-error@-1 {{static assertion expression is not an integral constant expression}}
+// expected-error@-1 {{type 'TSizeError' cannot be decomposed}}
 static_assert(!is_destructurable<TSizeError>);
 }
 
@@ -196,7 +186,6 @@ struct S {
   static_assert(__builtin_structured_binding_size(S) == 2);
   //expected-error@-1 {{incomplete type 'S' where a complete type is required}} \
   // expected-error@-1 {{type 'S' cannot be decomposed}} \
-  // expected-error@-1 {{static assertion expression is not an integral constant expression}} \
   // expected-note@-4 {{definition of 'S' is not complete until the closing '}'}}
 };
 
